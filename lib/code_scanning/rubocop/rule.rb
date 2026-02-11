@@ -7,7 +7,7 @@ module CodeScanning
     def initialize(cop_name, severity = nil)
       @cop_name = cop_name
       @severity = severity.to_s
-      @cop = RuboCop::Cop::Cop.registry.find_by_cop_name(cop_name)
+      @cop = RuboCop::Cop::Registry.global.find_by_cop_name(cop_name)
     end
 
     def id
